@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>링크셀러</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">
+        <img src="public/images/logo_linkseller.png" alt="링크셀러" />
+      </a>
+
+      <button class="nav__hamburger" id="hamburgerBtn" aria-label="메뉴 열기" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav__menu" id="navMenu">
+        <ul class="nav__list">
+          <li><a href="#" class="nav__link">템플릿</a></li>
+          <li>
+            <a href="#" class="nav__link nav__link--arrow">
+              고객센터
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+        <a href="#" class="btn btn--login">로그인</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero__inner">
+
+      <!-- 텍스트 콘텐츠 -->
+      <div class="hero__content">
+        <h1 class="hero__title">
+          당신의 모든 링크를<br>
+          한 곳에 링크셀러!
+        </h1>
+        <p class="hero__desc">
+          SNS 링크 이제 하나로 정리하세요.<br>
+          인스타그램, 유튜브, 틱톡 링크를 하나로 묶어<br>
+          나만의 프로필 페이지를 만들어보세요.
+        </p>
+        <a href="#" class="btn btn--dark">무료로 시작하기</a>
+      </div>
+
+      <!-- 비주얼 영역 (모든 이미지 동일 캔버스 1366×1136, 투명 여백 내장) -->
+      <div class="hero__visual">
+        <div class="hero__visual-wrap">
+          <!-- 레이어 1: 폰 목업 (베이스) -->
+          <img class="vl vl--phone"   src="public/images/mainvisual_phone_bg.png" alt="링크셀러 앱 화면">
+          <!-- 레이어 2: 플로팅 썸네일 (왼쪽 의자 카드 + 점선) -->
+          <img class="vl vl--box4"    src="public/images/mainvisual_sch_box4.png" alt="">
+          <!-- 레이어 3: BEST 상품 카드 -->
+          <img class="vl vl--box3"    src="public/images/mainvisual_sch_box3.png" alt="">
+          <!-- 레이어 4: 그린티 스킨케어 카드 -->
+          <img class="vl vl--box2"    src="public/images/mainvisual_sch_box2.png" alt="">
+          <!-- 레이어 5: SCHEDULE 카드 -->
+          <img class="vl vl--box1"    src="public/images/mainvisual_sch_box1.png" alt="">
+          <!-- 레이어 6: Blog 아이콘 -->
+          <img class="vl vl--blog"    src="public/images/mainvisual_blog.png"     alt="">
+          <!-- 레이어 7: Instagram 아이콘 -->
+          <img class="vl vl--insta"   src="public/images/mainvisual_insta.png"    alt="">
+          <!-- 레이어 8: YouTube 아이콘 -->
+          <img class="vl vl--youtube" src="public/images/mainvisual_youtube.png"  alt="">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 콘텐츠 영역 · 푸터 → 추후 작업 -->
+
+  <script src="main.js"></script>
+</body>
+</html>

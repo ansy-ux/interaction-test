@@ -1,0 +1,289 @@
+/* =============================================
+   Breakpoints (Tailwind 기준)
+   sm  : 640px   md  : 768px
+   lg  : 1024px  xl  : 1280px
+   ============================================= */
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+  color: #222; background: #fff; line-height: 1.6;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+
+
+/* =============================================
+   NAV
+   ============================================= */
+.nav {
+  position: fixed; top: 0; left: 0;
+  width: 100%; z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.nav__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+  padding: 0 20px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* 로고 */
+.nav__logo img { height: 19px; width: auto; }
+
+/* 햄버거 버튼 (모바일) */
+.nav__hamburger {
+  display: flex; flex-direction: column; justify-content: center; gap: 5px;
+  width: 32px; height: 32px; padding: 0;
+  background: none; border: none; cursor: pointer; z-index: 110;
+}
+.nav__hamburger span {
+  display: block; width: 100%; height: 2px;
+  background: #222; border-radius: 2px;
+  transition: transform .3s ease, opacity .3s ease;
+}
+.nav__hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__hamburger.is-open span:nth-child(2) { opacity: 0; }
+.nav__hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* 모바일 메뉴 오버레이 */
+.nav__menu {
+  display: none;
+  position: fixed; inset: 0;
+  background: #fff; padding-top: 80px; z-index: 100;
+  flex-direction: column; align-items: center; gap: 40px;
+}
+.nav__menu.is-open { display: flex; }
+
+.nav__list {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 28px;
+}
+
+.nav__link {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 1.125rem; font-weight: 600; color: #222;
+  transition: color .2s;
+}
+.nav__link:hover { color: #7c20b0; }
+
+/* 로그인 버튼 */
+.btn--login {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 8px 14px;
+  background: #7c20b0; color: #fff;
+  font-size: 0.875rem; font-weight: 600;
+  border-radius: 100px;
+  transition: background .2s;
+}
+.btn--login:hover { background: #6a1a99; }
+
+/* md (768px)+: 인라인 가로 메뉴 */
+@media (min-width: 768px) {
+  .nav__hamburger { display: none; }
+  .nav__menu {
+    display: flex !important;
+    position: static; background: transparent; padding-top: 0;
+    flex-direction: row; gap: 10px; align-items: center;
+  }
+  .nav__list { flex-direction: row; gap: 0; }
+  .nav__link {
+    font-size: 0.9375rem;
+    padding: 0 14px; height: 60px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .nav__inner { max-width: 1760px; padding: 0 40px; }
+}
+
+
+/* =============================================
+   HERO
+   ============================================= */
+.hero {
+  background: #f7eafe;
+  padding-top: 60px; /* nav 높이 보정 */
+}
+
+.hero__inner {
+  display: flex; flex-direction: column;
+  gap: 48px;
+  width: 100%; max-width: 1280px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+/* 텍스트 */
+.hero__content {
+  display: flex; flex-direction: column; gap: 20px;
+}
+
+.hero__title {
+  font-size: 2rem; font-weight: 800;
+  color: #222; letter-spacing: -0.04em; line-height: 1.2;
+}
+
+.hero__desc {
+  font-size: 0.9375rem; color: #666;
+  line-height: 1.6; letter-spacing: -0.02em;
+}
+
+/* CTA 버튼 */
+.btn--dark {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 12px 20px;
+  background: #333; color: #fff;
+  font-size: 1rem; font-weight: 700;
+  border-radius: 80px;
+  width: fit-content;
+  transition: background .2s;
+}
+.btn--dark:hover { background: #111; }
+
+
+/* =============================================
+   HERO VISUAL
+   모든 이미지가 동일한 1366×1136 캔버스를 공유.
+   투명 여백이 내장되어 있어 같은 위치에 쌓기만 하면 합성됨.
+   ============================================= */
+
+/*
+  카드 반복 사이클 (총 8s)
+  0~45%  → 카드 순차 등장: 위(-80px)에서 아래(0)로 페이드인 (0.8s 간격)
+  45~70% → 2s 유지
+  70~83% → 제자리(translateY 0)에서 opacity만 0으로 페이드아웃
+  83~100%→ opacity 0 상태에서 초기 위치 복귀 (다음 사이클 준비)
+*/
+@keyframes cycle-box1 {
+  0%   { opacity: 0; transform: translateY(-80px); animation-timing-function: ease-out; }
+  15%  { opacity: 1; transform: translateY(0); }
+  70%  { opacity: 1; animation-timing-function: ease-in; }
+  83%  { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-80px); }
+}
+@keyframes cycle-box2 {
+  0%   { opacity: 0; transform: translateY(-80px); }
+  10%  { opacity: 0; transform: translateY(-80px); animation-timing-function: ease-out; }
+  25%  { opacity: 1; transform: translateY(0); }
+  70%  { opacity: 1; animation-timing-function: ease-in; }
+  83%  { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-80px); }
+}
+@keyframes cycle-box3 {
+  0%   { opacity: 0; transform: translateY(-80px); }
+  20%  { opacity: 0; transform: translateY(-80px); animation-timing-function: ease-out; }
+  35%  { opacity: 1; transform: translateY(0); }
+  70%  { opacity: 1; animation-timing-function: ease-in; }
+  83%  { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-80px); }
+}
+@keyframes cycle-box4 {
+  0%   { opacity: 0; transform: translateY(-80px); }
+  30%  { opacity: 0; transform: translateY(-80px); animation-timing-function: ease-out; }
+  45%  { opacity: 1; transform: translateY(0); }
+  70%  { opacity: 1; animation-timing-function: ease-in; }
+  83%  { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-80px); }
+}
+
+/* 둥실둥실 위아래 플로팅 */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+.hero__visual {
+  display: flex;
+  justify-content: center;
+}
+
+.hero__visual-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 1366 / 1136;
+  overflow: visible;
+}
+
+/* 모든 레이어: 동일 캔버스 위에 100% 크기로 쌓기 */
+.vl {
+  display: block;
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: auto;
+}
+
+/* ── z-index 스택 순서 (뒤 → 앞) ── */
+.vl--phone   { z-index: 1; }
+.vl--box4    { z-index: 2; }
+.vl--box3    { z-index: 3; }
+.vl--box2    { z-index: 4; }
+.vl--box1    { z-index: 5; }
+.vl--blog    { z-index: 6; }
+.vl--insta   { z-index: 7; }
+.vl--youtube { z-index: 8; }
+
+/* ── 폰: 처음부터 보임 (애니메이션 없음) ── */
+.vl--phone { opacity: 1; }
+
+/* ── 카드: 반복 사이클 애니메이션 (딜레이는 키프레임에 내장) ── */
+.vl--box1 { animation: cycle-box1 8s linear infinite; }
+.vl--box2 { animation: cycle-box2 8s linear infinite; }
+.vl--box3 { animation: cycle-box3 8s linear infinite; }
+.vl--box4 { animation: cycle-box4 8s linear infinite; }
+
+/* ── 소셜 아이콘: 둥실둥실 플로팅 (각각 다른 박자) ── */
+.vl--blog    { animation: float 3s ease-in-out infinite; animation-delay: 0s;    }
+.vl--insta   { animation: float 3s ease-in-out infinite; animation-delay: 0.8s;  }
+.vl--youtube { animation: float 3s ease-in-out infinite; animation-delay: 1.6s;  }
+
+
+/* sm (640px) */
+@media (min-width: 640px) {
+  .hero__title { font-size: 2.5rem; }
+  .hero__visual-wrap { max-width: 460px; }
+}
+
+/* md (768px): 2컬럼 레이아웃 */
+@media (min-width: 768px) {
+  .hero__inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+    padding: 72px 40px 0; /* 하단 패딩 제거 */
+  }
+  .hero__content { flex: 1; min-width: 0; }
+  .hero__visual  { flex: 0 0 420px; align-self: flex-end; }
+  .hero__visual-wrap { max-width: none; width: 100%; }
+  .hero__title { font-size: 2.5rem; }
+}
+
+/* lg (1024px) */
+@media (min-width: 1024px) {
+  .hero {
+    min-height: calc(60px + 680px);
+    display: flex;
+    align-items: stretch; /* hero__inner가 hero 전체 높이를 채움 */
+  }
+  .hero__inner {
+    padding: 80px 20px 0; /* 하단 패딩 제거 */
+    align-items: center;  /* 텍스트는 수직 중앙 */
+  }
+  .hero__content { flex: 1; }
+  .hero__visual  { flex: 0 0 56%; align-self: flex-end; } /* 비주얼은 하단 고정 */
+  .hero__title   { font-size: 3.25rem; letter-spacing: -0.04em; }
+  .hero__desc    { font-size: 1rem; }
+}
+
+/* xl (1280px) */
+@media (min-width: 1280px) {
+  .hero__inner { padding: 80px 0 0; }
+  .hero__title { font-size: 3.25rem; letter-spacing: -1.04px; }
+}
